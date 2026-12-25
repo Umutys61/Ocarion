@@ -34,6 +34,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* Giriş: oyunun açılışı. Sahneyi site.js çizer; dar ekranda logonun altında, genişte sağda durur. */
 .opening { position: relative; display: grid; grid-template-rows: auto 1fr; justify-items: center; height: min(100svh, 1200px); min-height: 600px; padding: clamp(76px, 9svh, 100px) 20px 30px; overflow: hidden; background: #100c18; text-align: center; }
 .opening canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.opening::after { content: ""; position: absolute; inset: auto 0 0; height: 150px; background: linear-gradient(transparent, var(--abyss)); }
 .opening .top { position: absolute; z-index: 2; top: 18px; right: 18px; }
 .opening h1, .opening .lead { position: relative; z-index: 1; }
 .opening h1 img { display: block; width: 238px; height: auto; }
@@ -97,8 +98,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* Ateşin başı: kartlardan seçilen üç kahraman ve bir yol arkadaşı sahneye gelir */
 .team { padding: 70px 0 110px; }
-.camp { --u: 3px; position: relative; height: calc(150 * var(--u)); margin-top: 48px; overflow: hidden; background: url(img/camp.webp) center bottom / calc(480 * var(--u)) auto repeat-x #0d0921; image-rendering: pixelated; }
-@media (max-width: 999px) { .camp { --u: 2px; } }
+/* Kart ve yol arkadaşı seçilirken sahne ekranda kalır */
+.camp { --u: 3px; position: sticky; z-index: 2; top: 0; height: calc(150 * var(--u)); margin-top: 48px; overflow: hidden; background: url(img/camp.webp) center bottom / calc(480 * var(--u)) auto repeat-x #0d0921; image-rendering: pixelated; }
+@media (max-width: 999px), (max-height: 859px) { .camp { --u: 2px; } }
 @media (max-width: 520px) { .camp { --u: 1.5px; } }
 .camp::before { content: ""; position: absolute; left: 50%; bottom: calc(-40 * var(--u)); width: calc(330 * var(--u)); height: calc(150 * var(--u)); translate: -50% 0; background: radial-gradient(closest-side, rgb(255 168 66 / .42), rgb(244 122 32 / .16) 55%, transparent); }
 .camp::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(var(--abyss), transparent 20%, transparent 80%, var(--abyss)), linear-gradient(90deg, var(--abyss), transparent 14%, transparent 86%, var(--abyss)); }
@@ -143,7 +145,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .phone { display: block; width: 100%; height: auto; border: 4px solid #1a0f14; outline: 4px solid var(--edge); box-shadow: 0 0 0 8px #1a0f14; image-rendering: auto; }
 .phones h3 { margin-top: 34px; font-size: 2.2rem; color: var(--gold); }
 .phones p { margin-top: 6px; min-height: 5.6em; }
-[data-lang="tr"] body img[lang="en"], [data-lang="en"] body img[lang="tr"] { display: none; }
+.phone:focus-visible { outline-color: var(--gold); }
+[data-lang="tr"] body :is(img, video)[lang="en"], [data-lang="en"] body :is(img, video)[lang="tr"] { display: none; }
 @media (max-width: 760px) {
   .play { padding-bottom: 70px; }
   .phones { grid-template-columns: minmax(0, 320px); justify-content: center; gap: 60px; margin-top: 46px; }

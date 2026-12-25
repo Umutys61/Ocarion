@@ -29,6 +29,7 @@
 
     road();
     team();
+    films();
     var first = document.querySelector(".opening canvas"), last = document.querySelector(".last canvas");
     if (first) opening(first);
     if (last) journey(last);
@@ -409,6 +410,22 @@
     load(["peaks", "hills", "forest", "trees", "bushes", "road", "fires", "march"], "").then(function (images) {
       art = images;
       play(canvas, fit, paint, 5.6);
+    });
+  }
+
+  // Savaş filmi: yalnız ekrandayken oynar (öteki dilinki gizli, hiç inmez). Hareketi azaltan ziyaretçide kendisi başlamaz.
+  function films() {
+    var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.querySelectorAll("video").forEach(function (film) {
+      var held = calm, seen = false;
+      function sync() {
+        if (seen && !held) film.play().catch(function () { film.controls = true; }); // tarayıcı izin vermezse düğmesi görünsün
+        else film.pause();
+      }
+      function toggle(event) { event.preventDefault(); held = !film.paused; sync(); }
+      film.addEventListener("click", toggle);
+      film.addEventListener("keydown", function (event) { if (event.key === "Enter" || event.key === " ") toggle(event); });
+      new IntersectionObserver(function (entries) { seen = entries[entries.length - 1].isIntersecting; sync(); }, { threshold: .25 }).observe(film);
     });
   }
 })();
