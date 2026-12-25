@@ -98,10 +98,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* Ateşin başı: kartlardan seçilen üç kahraman ve bir yol arkadaşı sahneye gelir */
 .team { padding: 70px 0 110px; }
-/* Kart ve yol arkadaşı seçilirken sahne ekranda kalır */
-.camp { --u: 3px; position: sticky; z-index: 2; top: 0; height: calc(150 * var(--u)); margin-top: 48px; overflow: hidden; background: url(img/camp.webp) center bottom / calc(480 * var(--u)) auto repeat-x #0d0921; image-rendering: pixelated; }
+.camp { --u: 3px; position: relative; height: calc(150 * var(--u)); margin-top: 48px; overflow: hidden; background: url(img/camp.webp) center bottom / calc(480 * var(--u)) auto repeat-x #0d0921; image-rendering: pixelated; }
 @media (max-width: 999px), (max-height: 859px) { .camp { --u: 2px; } }
 @media (max-width: 520px) { .camp { --u: 1.5px; } }
+/* Dar ekranda kartlar uzun bir liste olur: seçerken sahne üstte kalır. Geniş ekranda yapışmaz. */
+@media (max-width: 860px) { .camp { position: sticky; z-index: 2; top: 0; } }
 .camp::before { content: ""; position: absolute; left: 50%; bottom: calc(-40 * var(--u)); width: calc(330 * var(--u)); height: calc(150 * var(--u)); translate: -50% 0; background: radial-gradient(closest-side, rgb(255 168 66 / .42), rgb(244 122 32 / .16) 55%, transparent); }
 .camp::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(var(--abyss), transparent 20%, transparent 80%, var(--abyss)), linear-gradient(90deg, var(--abyss), transparent 14%, transparent 86%, var(--abyss)); }
 .camp .sprite, .camp .hearth { position: absolute; bottom: calc(22 * var(--u)); left: calc(50% + var(--x) * var(--u)); translate: -50% 0; }
@@ -138,6 +139,21 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .pet:hover .sprite, .pet[aria-pressed="true"] .sprite { filter: none; }
 .pet[aria-pressed="true"] { color: var(--gold); box-shadow: inset 0 -4px 0 var(--gold); }
 @media (max-width: 640px) { .pets { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); } .pet { padding-inline: 0; min-height: 104px; font-size: 1.05rem; } .pet .sprite { --s: 1.5; } }
+/* Bilgisayarda sahne, açıklamalar ve bütün seçenekler tek ekrana sığar: kartlar solda, yol arkadaşları sağda */
+@media (min-width: 861px) {
+  .skills { width: min(1240px, 100% - 48px); min-height: 7.4rem; margin-bottom: 20px; }
+  .cards { gap: 12px; width: min(800px, 100% - 48px); }
+  .pets { flex-wrap: nowrap; margin-top: 24px; }
+}
+@media (min-width: 1080px) {
+  .team { --stage: 450px; --card: clamp(74px, min((100vh - var(--stage) - 176px) / 2.8, (100vw - 500px) / 8), 112px); }
+  .picker { display: grid; grid-template-columns: calc(8 * var(--card) + 84px) minmax(0, 440px); justify-content: center; gap: 40px; width: calc(100% - 48px); margin: 0 auto; }
+  .cards { align-self: start; width: auto; margin: 0; }
+  .pets { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 6px; width: auto; margin: 0; }
+  .pet { min-height: 0; padding: 0 2px 8px; font-size: 1.1rem; }
+}
+@media (min-width: 1080px) and (max-height: 859px) { .team { --stage: 276px; } .camp { height: var(--stage); } .pet .sprite { --s: 1.5; } }
+@media (min-width: 1080px) and (max-height: 699px) { .team { --stage: 260px; } .skills { min-height: 7.2rem; margin-bottom: 14px; } }
 
 /* Oyundan üç ekran: ortadaki savaş öndedir */
 .play { background: linear-gradient(var(--abyss), var(--night) 30%); padding: 80px 0 120px; }
