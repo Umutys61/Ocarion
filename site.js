@@ -273,7 +273,7 @@
   // Kapanış: ziyaretçinin seçtiği takım, oyunun kendi yürüyüş kareleriyle gece yolunda ilerler; yanından geçtiği ocak kendi bölgesinin renginde yanar.
   // Hız çizim pikseli/saniye. march.webp'nin satırları data-march sırasındadır (tools/site-gorsel.py).
   function journey(canvas) {
-    var PACE = 28, GAP = 118, names = canvas.dataset.march.split(" ");
+    var PACE = 36, GAP = 118, names = canvas.dataset.march.split(" ");
     // Basan ayağın bir karede geri gittiği piksel (yürüyüş çizimlerinden ölçüldü); kare süresi bundan çıkar, ayak yolda kaymaz.
     // Listede olmayanların ayağı eteğin altında ya da adımı 5,5 piksel dolayında. Yol arkadaşlarının adımı 2-3 piksel, sık basarlar.
     var STEP = { swordsman: 6, lantern_healer: 4.8, spearman: 4.6, halden: 8.6, wren: 6, hollow_armor: 5.8, raven_assassin: 7.5, forge_golem: 8.6, lantern_head: 4.4, bell_ringer: 8, bull_smith: 7 }, PET_STEP = 2.7;
