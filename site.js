@@ -273,10 +273,7 @@
   // Kapanış: ziyaretçinin seçtiği takım, oyunun kendi yürüyüş kareleriyle gece yolunda ilerler; yanından geçtiği ocak kendi bölgesinin renginde yanar.
   // Hız çizim pikseli/saniye. march.webp'nin satırları data-march sırasındadır (tools/site-gorsel.py).
   function journey(canvas) {
-    var PACE = 36, GAP = 118, names = canvas.dataset.march.split(" ");
-    // Basan ayağın bir karede geri gittiği piksel (yürüyüş çizimlerinden ölçüldü); kare süresi bundan çıkar, ayak yolda kaymaz.
-    // Listede olmayanların ayağı eteğin altında ya da adımı 5,5 piksel dolayında. Yol arkadaşlarının adımı 2-3 piksel, sık basarlar.
-    var STEP = { swordsman: 6, lantern_healer: 4.8, spearman: 4.6, halden: 8.6, wren: 6, hollow_armor: 5.8, raven_assassin: 7.5, forge_golem: 8.6, lantern_head: 4.4, bell_ringer: 8, bull_smith: 7 }, PET_STEP = 2.7;
+    var PACE = 46, FRAME = .09, GAP = 118, names = canvas.dataset.march.split(" ");
     var FLAMES = ["164,92,255", "88,216,72", "255,181,46", "74,168,255", "255,79,142", "47,216,196"];
     var draw = canvas.getContext("2d"), sky = document.createElement("canvas"), art, scale, width, height, floor, at, narrow, clock = 0, leap = -9;
     var stars = Array.from({ length: 110 }, function (_, i) { return [spot(i, 3), spot(i, 4), i % 9 === 0]; });
@@ -369,7 +366,7 @@
         draw.fillStyle = "rgba(13,9,33,.5)";
         draw.fillRect(x - 15 + (high >> 1), floor, 32 - high, 2);
         draw.fillRect(x - 11, floor + 2, 24 - high, 1);
-        draw.drawImage(art.march, Math.floor(clock / ((who === 3 ? PET_STEP : STEP[crew[who]] || 5.5) / PACE) + place * 2) % 6 * 96, line * 66, 96, 66, x - 47, floor + 1 - 64 - high, 96, 66);
+        draw.drawImage(art.march, Math.floor(clock / FRAME + place * 2) % 6 * 96, line * 66, 96, 66, x - 47, floor + 1 - 64 - high, 96, 66);
       });
       for (i = 0; i < 14; i++) { // takımın ateşinden kalkan kıvılcımlar
         var age = (clock * (.3 + i % 3 * .08) + i * .37) % 1;
