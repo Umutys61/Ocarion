@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="tr" data-title-tr="Ocarion" data-title-en="Ocarion">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ocarion</title>
+<meta name="description" content="Ocarion: sönmüş bir dünyada son ateşi taşıyan takımın piksel RPG'si. A pixel idle RPG about carrying the last fire through a world gone cold.">
+<meta name="theme-color" content="#1d162e">
+<link rel="canonical" href="https://umutys61.github.io/Ocarion/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ocarion">
+<meta property="og:description" content="A pixel idle RPG about carrying the last fire through a world gone cold.">
+<meta property="og:url" content="https://umutys61.github.io/Ocarion/">
+<meta property="og:image" content="https://umutys61.github.io/Ocarion/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="img/icon-180.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="preload" as="font" type="font/ttf" href="fonts/Jersey25.ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="site.js"></script>
+</head>
+<body>
+<header class="opening">
+  <canvas aria-hidden="true"></canvas>
+  <button class="btn top" type="button" data-switch><span translate="no" lang="tr">English</span><span translate="no" lang="en">Türkçe</span></button>
+  <div class="name">
+    <h1><img src="img/logo.webp" width="200" height="66" alt="Ocarion" fetchpriority="high"></h1>
+    <p class="lead" lang="tr">Dünyanın ocakları söndü.<br>Son ateş sende.</p><p class="lead" lang="en">The world's hearths went out.<br>You carry the last fire.</p>
+  </div>
+  <p class="soon" lang="tr">Android için yapılıyor. Henüz yayımlanmadı.</p><p class="soon" lang="en">In development for Android. Not released yet.</p>
+</header>
+
+<main>
+<section class="road-head">
+  <h2 lang="tr">Ateş sönünce toprak unutur</h2><h2 lang="en">When a fire dies, the land forgets</h2>
+  <p lang="tr">Altı ülke, altı sönük ocak. Bir ocağa dokun, orada ne kaldığını gör.</p><p lang="en">Six lands, six cold hearths. Touch one to see what is left there.</p>
+</section>
+<section class="road">
+  <button class="region" type="button" aria-pressed="false" style="--ground:url(img/region1.webp)">
+    <span class="cold"><i class="sprite" style="--w:122;--h:103;--img:url(img/king.webp)"></i></span><span class="warm"><i class="sprite" style="--w:122;--h:103;--img:url(img/king.webp)"></i></span><i class="fire"></i>
+    <span class="what"><b><span lang="tr">Sönük Krallık</span><span lang="en">Faded Kingdom</span></b><span class="out"><span lang="tr">Ölmeyi unuttu</span><span lang="en">It forgot how to die</span></span><span class="lit"><span lang="tr">Taçsız Kral uyandı</span><span lang="en">The Crownless King wakes</span></span></span>
+  </button>
+  <button class="region" type="button" aria-pressed="false" style="--ground:url(img/region2.webp)">
+    <span class="cold"><i class="sprite" style="--w:155;--h:132;--img:url(img/rootless_mother.webp)"></i></span><span class="warm"><i class="sprite" style="--w:155;--h:132;--img:url(img/rootless_mother.webp)"></i></span><i class="fire"></i>
+    <span class="what"><b><span lang="tr">Fısıldayan Orman</span><span lang="en">Whispering Forest</span></b><span class="out"><span lang="tr">Mevsimlerin sırasını unuttu</span><span lang="en">It forgot whose season it is</span></span><span class="lit"><span lang="tr">Köksüz Ana uyandı</span><span lang="en">The Rootless Mother wakes</span></span></span>
+  </button>
+  <button class="region" type="button" aria-pressed="false" style="--ground:url(img/region3.webp)">
+    <span class="cold"><i class="sprite" style="--w:127;--h:136;--img:url(img/nameless_priest.webp)"></i></span><span class="warm"><i class="sprite" style="--w:127;--h:136;--img:url(img/nameless_priest.webp)"></i></span><i class="fire"></i>
+    <span class="what"><b><span lang="tr">Yutan Tapınak</span><span lang="en">Devouring Temple</span></b><span class="out"><span lang="tr">Tanrısının adını unuttu</span><span lang="en">It forgot the name of its god</span></span><span class="lit"><span lang="tr">Adsız Rahip uyandı</span><span lang="en">The Nameless Priest wakes</span></span></span>
+  </button>
+  <button class="region" type="button" aria-pressed="false" style="--ground:url(img/region4.webp)">
+    <span class="cold"><i class="sprite" style="--w:163;--h:136;--img:url(img/frozen_rider.webp)"></i></span><span class="warm"><i class="sprite" style="--w:163;--h:136;--img:url(img/frozen_rider.webp)"></i></span><i class="fire"></i>
+    <span class="what"><b><span lang="tr">Ayaz Sınırı</span><span lang="en">Frost Border</span></b><span class="out"><span lang="tr">Zamanı unuttu</span><span lang="en">It forgot time</span></span><span class="lit"><span lang="tr">Buzdaki Süvari uyandı</span><span lang="en">The Frozen Rider wakes</span></span></span>
+  </button>
+  <button class="region" type="button" aria-pressed="false" style="--ground:url(img/region5.webp)">
+    <span class="cold"><i class="sprite" style="--w:162;--h:120;--img:url(img/blind_digger.webp)"></i></span><span class="warm"><i class="sprite" style="--w:162;--h:120;--img:url(img/blind_digger.webp)"></i></span><i class="fire"></i>
+    <span class="what"><b><span lang="tr">Kör Derinlik</span><span lang="en">Blind Depths</span></b><span class="out"><span lang="tr">Işığı unuttu</span><span lang="en">It forgot light</span></span><span class="lit"><span lang="tr">Kör Kazıcı uyandı</span><span lang="en">The Blind Digger wakes</span></span></span>
+  </button>
+  <button class="region" type="button" aria-pressed="false" style="--ground:url(img/region6.webp)">
+    <span class="cold"><i class="sprite" style="--w:147;--h:134;--img:url(img/last_engineer.webp)"></i></span><span class="warm"><i class="sprite" style="--w:147;--h:134;--img:url(img/last_engineer.webp)"></i></span><i class="fire"></i>
+    <span class="what"><b><span lang="tr">Saatkale</span><span lang="en">Clock Keep</span></b><span class="out"><span lang="tr">Kendisine verilen emri unuttu</span><span lang="en">It forgot the order it was given</span></span><span class="lit"><span lang="tr">Son Mühendis uyandı</span><span lang="en">The Last Engineer wakes</span></span></span>
+  </button>
+</section>
+<div class="road-end" aria-live="polite">
+  <p id="all-lit" hidden><span lang="tr">Altısı da yandı. Oyunda bu kadar kolay olmayacak: her ocağın başında bir bekçi var.</span><span lang="en">All six are lit. It will not be this easy in the game: every hearth has a guardian.</span></p>
+</div>
+
+<section class="cast">
+  <h2 lang="tr">On altı kahraman</h2><h2 lang="en">Sixteen heroes</h2>
+  <p lang="tr">Üçünü seç, yola çık. Her birinin kendi yetenekleri var; takım değişince savaş da değişir.</p><p lang="en">Pick three and set out. Each has their own skills, so a new team fights a new way.</p>
+  <ul class="line">
+  <li><i class="sprite" style="--w:48;--h:50;--img:url(img/swordsman.webp)"></i><span><span lang="tr">Kılıçlı</span><span lang="en">Swordsman</span></span></li>
+  <li><i class="sprite" style="--w:31;--h:48;--img:url(img/archer.webp)"></i><span><span lang="tr">Okçu</span><span lang="en">Archer</span></span></li>
+  <li><i class="sprite" style="--w:36;--h:46;--img:url(img/lantern_healer.webp)"></i><span><span lang="tr">Kandilci</span><span lang="en">Lantern Healer</span></span></li>
+  <li><i class="sprite" style="--w:44;--h:54;--img:url(img/spearman.webp)"></i><span><span lang="tr">Mızraklı</span><span lang="en">Spearman</span></span></li>
+  <li><i class="sprite" style="--w:47;--h:48;--img:url(img/halden.webp)"></i><span><span lang="tr">Kurtadam</span><span lang="en">Werewolf</span></span></li>
+  <li><i class="sprite" style="--w:46;--h:52;--img:url(img/wren.webp)"></i><span><span lang="tr">Baykuş Okçu</span><span lang="en">Owl Archer</span></span></li>
+  <li><i class="sprite" style="--w:58;--h:49;--img:url(img/mirel.webp)"></i><span><span lang="tr">Güve Rahibe</span><span lang="en">Moth Priestess</span></span></li>
+  <li><i class="sprite" style="--w:38;--h:51;--img:url(img/hollow_armor.webp)"></i><span><span lang="tr">Boş Zırh</span><span lang="en">Hollow Armor</span></span></li>
+  <li><i class="sprite" style="--w:54;--h:50;--img:url(img/ember_mage.webp)"></i><span><span lang="tr">Kor Büyücüsü</span><span lang="en">Ember Mage</span></span></li>
+  <li><i class="sprite" style="--w:57;--h:46;--img:url(img/raven_assassin.webp)"></i><span><span lang="tr">Kuzgun Suikastçı</span><span lang="en">Raven Assassin</span></span></li>
+  <li><i class="sprite" style="--w:48;--h:44;--img:url(img/mushroom_shaman.webp)"></i><span><span lang="tr">Mantar Şaman</span><span lang="en">Spore Shaman</span></span></li>
+  <li><i class="sprite" style="--w:43;--h:52;--img:url(img/stag_mage.webp)"></i><span><span lang="tr">Geyik Büyücü</span><span lang="en">Stag Mage</span></span></li>
+  <li><i class="sprite" style="--w:63;--h:50;--img:url(img/forge_golem.webp)"></i><span><span lang="tr">Ocak Golemi</span><span lang="en">Forge Golem</span></span></li>
+  <li><i class="sprite" style="--w:34;--h:50;--img:url(img/lantern_head.webp)"></i><span><span lang="tr">Fener Kafa</span><span lang="en">Lantern Head</span></span></li>
+  <li><i class="sprite" style="--w:51;--h:50;--img:url(img/bell_ringer.webp)"></i><span><span lang="tr">Çancı</span><span lang="en">Bell Ringer</span></span></li>
+  <li><i class="sprite" style="--w:52;--h:50;--img:url(img/bull_smith.webp)"></i><span><span lang="tr">Boğa Demirci</span><span lang="en">Bull Smith</span></span></li>
+</ul>
+  <h3 class="second" lang="tr">Sekiz yol arkadaşı</h3><h3 class="second" lang="en">Eight companions</h3>
+  <ul class="line pets">
+  <li><i class="sprite" style="--w:47;--h:42;--img:url(img/ember_fox.webp)"></i><span><span lang="tr">Köz Tilkisi</span><span lang="en">Ember Fox</span></span></li>
+  <li><i class="sprite" style="--w:47;--h:39;--img:url(img/frost_lynx.webp)"></i><span><span lang="tr">Buz Vaşağı</span><span lang="en">Frost Lynx</span></span></li>
+  <li><i class="sprite" style="--w:52;--h:47;--img:url(img/grave_raven.webp)"></i><span><span lang="tr">Mezar Kuzgunu</span><span lang="en">Grave Raven</span></span></li>
+  <li><i class="sprite" style="--w:52;--h:39;--img:url(img/rock_turtle.webp)"></i><span><span lang="tr">Kaya Kaplumbağa</span><span lang="en">Rock Turtle</span></span></li>
+  <li><i class="sprite" style="--w:54;--h:37;--img:url(img/root_boar.webp)"></i><span><span lang="tr">Kök Domuzu</span><span lang="en">Root Boar</span></span></li>
+  <li><i class="sprite" style="--w:51;--h:37;--img:url(img/rust_beetle.webp)"></i><span><span lang="tr">Pas Böceği</span><span lang="en">Rust Beetle</span></span></li>
+  <li><i class="sprite" style="--w:51;--h:42;--img:url(img/lantern_moth.webp)"></i><span><span lang="tr">Fener Güvesi</span><span lang="en">Lantern Moth</span></span></li>
+  <li><i class="sprite" style="--w:36;--h:39;--img:url(img/ash_owl.webp)"></i><span><span lang="tr">Kül Baykuşu</span><span lang="en">Ash Owl</span></span></li>
+</ul>
+</section>
+
+<section class="play">
+  <div>
+    <img lang="tr" src="img/battle-tr.webp" width="540" height="960" alt="Oyundan bir savaş ekranı: Kılıçlı, Okçu ve Kandilci krallığın yolunda" loading="lazy"><img lang="en" src="img/battle-en.webp" width="540" height="960" alt="A battle in the game: Swordsman, Archer and Lantern Healer on the kingdom road" loading="lazy">
+    <div class="text">
+      <h3 lang="tr">Planı sen yaparsın</h3><h3 lang="en">You make the plan</h3>
+      <p lang="tr">Takım yolda kendisi savaşır. Kimin gideceği, ne giyeceği ve hangi taktikle dövüşeceği senin kararın.</p><p lang="en">The team fights on its own along the road. Who goes, what they wear and which tactics they follow is up to you.</p>
+      <h3 lang="tr">Sen yokken ocak yanar</h3><h3 lang="en">The hearth burns while you are away</h3>
+      <p lang="tr">Oyunu kapatınca takımın çalışmaya devam eder. Döndüğünde topladıkları kampta seni bekler.</p><p lang="en">Close the game and the team keeps working. What they gathered waits for you at camp.</p>
+      <h3 lang="tr">Araya reklam girmez</h3><h3 lang="en">No ads in your way</h3>
+      <p lang="tr">Reklam yalnız sen istersen, bir bonus karşılığında açılır. Hiç izlemeden de oynayabilirsin.</p><p lang="en">An ad only plays if you choose to watch one for a bonus. You can play without ever watching any.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <a data-page href="privacy/"><span lang="tr">Gizlilik politikası</span><span lang="en">Privacy policy</span></a>
+  <a data-page href="terms/"><span lang="tr">Kullanım koşulları</span><span lang="en">Terms of use</span></a>
+  <a href="mailto:umutys.games@gmail.com">umutys.games@gmail.com</a>
+  <span>© 2026 Umutys</span>
+</footer>
+</body>
+</html>
