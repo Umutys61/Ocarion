@@ -152,6 +152,8 @@
     }
     refit();
     addEventListener("resize", refit);
+    new MutationObserver(refit).observe(document.documentElement, { attributeFilter: ["data-lang"] }); // dil değişince yazının boyu da değişir
+    document.fonts.ready.then(refit);
     new IntersectionObserver(function (e) { seen = e[0].isIntersecting; if (seen) wake(); }).observe(canvas);
     document.addEventListener("visibilitychange", wake);
     calm.addEventListener("change", wake);
