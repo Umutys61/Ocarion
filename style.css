@@ -141,16 +141,19 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* Oyundan üç ekran: ortadaki savaş öndedir */
 .play { background: linear-gradient(var(--abyss), var(--night) 30%); padding: 80px 0 120px; }
-.phones { display: grid; grid-template-columns: 1fr 1.18fr 1fr; gap: clamp(24px, 4vw, 60px); align-items: end; width: min(1120px, 100% - 48px); margin: 60px auto 0; }
+/* Ortadaki film 1080 piksel çekilir; 540 genişlikte oyunun bir çizim pikseli tam iki ekran pikselidir */
+.phones { display: grid; grid-template-columns: 1fr 1.9fr 1fr; gap: clamp(24px, 4vw, 60px); align-items: end; width: min(1245px, 100% - 48px); margin: 60px auto 0; }
 .phone { display: block; width: 100%; height: auto; border: 4px solid #1a0f14; outline: 4px solid var(--edge); box-shadow: 0 0 0 8px #1a0f14; image-rendering: auto; }
+.phones .mid .phone { max-width: 548px; }
 .phones h3 { margin-top: 34px; font-size: 2.2rem; color: var(--gold); }
 .phones p { margin-top: 6px; min-height: 5.6em; }
 .phone:focus-visible { outline-color: var(--gold); }
 [data-lang="tr"] body :is(img, video)[lang="en"], [data-lang="en"] body :is(img, video)[lang="tr"] { display: none; }
 @media (max-width: 760px) {
   .play { padding-bottom: 70px; }
-  .phones { grid-template-columns: minmax(0, 320px); justify-content: center; gap: 60px; margin-top: 46px; }
-  .phones .mid { order: -1; }
+  .phones { grid-template-columns: minmax(0, 548px); justify-content: center; justify-items: center; gap: 60px; width: calc(100% - 32px); margin-top: 46px; }
+  .phones > div { max-width: 320px; }
+  .phones .mid { order: -1; max-width: none; }
   .phones p { min-height: 0; }
 }
 
