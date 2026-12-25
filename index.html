@@ -23,102 +23,158 @@
 <header class="opening">
   <canvas aria-hidden="true"></canvas>
   <button class="btn top" type="button" data-switch><span translate="no" lang="tr">English</span><span translate="no" lang="en">Türkçe</span></button>
-  <div class="name">
-    <h1><img src="img/logo.webp" width="200" height="66" alt="Ocarion" fetchpriority="high"></h1>
-    <p class="lead" lang="tr">Dünyanın ocakları söndü.<br>Son ateş sende.</p><p class="lead" lang="en">The world's hearths went out.<br>You carry the last fire.</p>
+  <h1><img src="img/logo.webp" width="238" height="88" alt="Ocarion" fetchpriority="high"></h1>
+  <div class="lead">
+    <p lang="tr">Dünyanın ocakları söndü.<br>Son ateş sende.</p><p lang="en">The world's hearths went out.<br>You carry the last fire.</p>
+    <p class="soon" lang="tr">Android için piksel RPG. Yapım aşamasında.</p><p class="soon" lang="en">A pixel RPG for Android. In development.</p>
   </div>
-  <p class="soon" lang="tr">Android için yapılıyor. Henüz yayımlanmadı.</p><p class="soon" lang="en">In development for Android. Not released yet.</p>
 </header>
 
 <main>
-<section class="road-head">
-  <h2 lang="tr">Ateş sönünce toprak unutur</h2><h2 lang="en">When a fire dies, the land forgets</h2>
-  <p lang="tr">Altı ülke, altı sönük ocak. Bir ocağa dokun, orada ne kaldığını gör.</p><p lang="en">Six lands, six cold hearths. Touch one to see what is left there.</p>
-</section>
 <section class="road">
-  <button class="region" type="button" aria-pressed="false" style="--ground:url(img/region1.webp)">
-    <span class="cold"><i class="sprite" style="--w:122;--h:103;--img:url(img/king.webp)"></i></span><span class="warm"><i class="sprite" style="--w:122;--h:103;--img:url(img/king.webp)"></i></span><i class="fire"></i>
+  <div class="head">
+    <h2 lang="tr">Ateş sönünce toprak unutur</h2><h2 lang="en">When a fire dies, the land forgets</h2>
+    <p lang="tr">Altı ülke, altı sönük ocak. Yol boyunca yak, orada ne kaldığını gör.</p><p lang="en">Six lands, six cold hearths. Light them as you go and see what is left there.</p>
+  </div>
+  <button class="region" type="button" aria-pressed="false" style="--ground:url(img/region1.webp);--flame:#a45cff;--row:1">
+    <span class="cold"><i class="sprite" style="--w:86;--h:112;--img:url(img/king.webp)"></i></span><span class="warm"><i class="sprite" style="--w:86;--h:112;--img:url(img/king.webp)"></i></span><i class="fire"></i>
     <span class="what"><b><span lang="tr">Sönük Krallık</span><span lang="en">Faded Kingdom</span></b><span class="out"><span lang="tr">Ölmeyi unuttu</span><span lang="en">It forgot how to die</span></span><span class="lit"><span lang="tr">Taçsız Kral uyandı</span><span lang="en">The Crownless King wakes</span></span></span>
   </button>
-  <button class="region" type="button" aria-pressed="false" style="--ground:url(img/region2.webp)">
+  <button class="region" type="button" aria-pressed="false" style="--ground:url(img/region2.webp);--flame:#58d848;--row:2">
     <span class="cold"><i class="sprite" style="--w:155;--h:132;--img:url(img/rootless_mother.webp)"></i></span><span class="warm"><i class="sprite" style="--w:155;--h:132;--img:url(img/rootless_mother.webp)"></i></span><i class="fire"></i>
     <span class="what"><b><span lang="tr">Fısıldayan Orman</span><span lang="en">Whispering Forest</span></b><span class="out"><span lang="tr">Mevsimlerin sırasını unuttu</span><span lang="en">It forgot whose season it is</span></span><span class="lit"><span lang="tr">Köksüz Ana uyandı</span><span lang="en">The Rootless Mother wakes</span></span></span>
   </button>
-  <button class="region" type="button" aria-pressed="false" style="--ground:url(img/region3.webp)">
+  <button class="region" type="button" aria-pressed="false" style="--ground:url(img/region3.webp);--flame:#ffb52e;--row:3">
     <span class="cold"><i class="sprite" style="--w:127;--h:136;--img:url(img/nameless_priest.webp)"></i></span><span class="warm"><i class="sprite" style="--w:127;--h:136;--img:url(img/nameless_priest.webp)"></i></span><i class="fire"></i>
     <span class="what"><b><span lang="tr">Yutan Tapınak</span><span lang="en">Devouring Temple</span></b><span class="out"><span lang="tr">Tanrısının adını unuttu</span><span lang="en">It forgot the name of its god</span></span><span class="lit"><span lang="tr">Adsız Rahip uyandı</span><span lang="en">The Nameless Priest wakes</span></span></span>
   </button>
-  <button class="region" type="button" aria-pressed="false" style="--ground:url(img/region4.webp)">
+  <button class="region" type="button" aria-pressed="false" style="--ground:url(img/region4.webp);--flame:#4aa8ff;--row:4">
     <span class="cold"><i class="sprite" style="--w:163;--h:136;--img:url(img/frozen_rider.webp)"></i></span><span class="warm"><i class="sprite" style="--w:163;--h:136;--img:url(img/frozen_rider.webp)"></i></span><i class="fire"></i>
     <span class="what"><b><span lang="tr">Ayaz Sınırı</span><span lang="en">Frost Border</span></b><span class="out"><span lang="tr">Zamanı unuttu</span><span lang="en">It forgot time</span></span><span class="lit"><span lang="tr">Buzdaki Süvari uyandı</span><span lang="en">The Frozen Rider wakes</span></span></span>
   </button>
-  <button class="region" type="button" aria-pressed="false" style="--ground:url(img/region5.webp)">
+  <button class="region" type="button" aria-pressed="false" style="--ground:url(img/region5.webp);--flame:#ff4f8e;--row:5">
     <span class="cold"><i class="sprite" style="--w:162;--h:120;--img:url(img/blind_digger.webp)"></i></span><span class="warm"><i class="sprite" style="--w:162;--h:120;--img:url(img/blind_digger.webp)"></i></span><i class="fire"></i>
     <span class="what"><b><span lang="tr">Kör Derinlik</span><span lang="en">Blind Depths</span></b><span class="out"><span lang="tr">Işığı unuttu</span><span lang="en">It forgot light</span></span><span class="lit"><span lang="tr">Kör Kazıcı uyandı</span><span lang="en">The Blind Digger wakes</span></span></span>
   </button>
-  <button class="region" type="button" aria-pressed="false" style="--ground:url(img/region6.webp)">
+  <button class="region" type="button" aria-pressed="false" style="--ground:url(img/region6.webp);--flame:#2fd8c4;--row:6">
     <span class="cold"><i class="sprite" style="--w:147;--h:134;--img:url(img/last_engineer.webp)"></i></span><span class="warm"><i class="sprite" style="--w:147;--h:134;--img:url(img/last_engineer.webp)"></i></span><i class="fire"></i>
     <span class="what"><b><span lang="tr">Saatkale</span><span lang="en">Clock Keep</span></b><span class="out"><span lang="tr">Kendisine verilen emri unuttu</span><span lang="en">It forgot the order it was given</span></span><span class="lit"><span lang="tr">Son Mühendis uyandı</span><span lang="en">The Last Engineer wakes</span></span></span>
   </button>
+  <div class="road-end" aria-live="polite">
+    <p id="all-lit" hidden><span lang="tr">Altısı da yandı. Oyunda bu kadar kolay olmayacak: her ocağın başında bir bekçi var.</span><span lang="en">All six are lit. It will not be this easy in the game: every hearth has a guardian.</span></p>
+  </div>
 </section>
-<div class="road-end" aria-live="polite">
-  <p id="all-lit" hidden><span lang="tr">Altısı da yandı. Oyunda bu kadar kolay olmayacak: her ocağın başında bir bekçi var.</span><span lang="en">All six are lit. It will not be this easy in the game: every hearth has a guardian.</span></p>
-</div>
 
-<section class="cast">
-  <h2 lang="tr">On altı kahraman</h2><h2 lang="en">Sixteen heroes</h2>
-  <p lang="tr">Üçünü seç, yola çık. Her birinin kendi yetenekleri var; takım değişince savaş da değişir.</p><p lang="en">Pick three and set out. Each has their own skills, so a new team fights a new way.</p>
-  <ul class="line">
-  <li><i class="sprite" style="--w:48;--h:50;--img:url(img/swordsman.webp)"></i><span><span lang="tr">Kılıçlı</span><span lang="en">Swordsman</span></span></li>
-  <li><i class="sprite" style="--w:31;--h:48;--img:url(img/archer.webp)"></i><span><span lang="tr">Okçu</span><span lang="en">Archer</span></span></li>
-  <li><i class="sprite" style="--w:36;--h:46;--img:url(img/lantern_healer.webp)"></i><span><span lang="tr">Kandilci</span><span lang="en">Lantern Healer</span></span></li>
-  <li><i class="sprite" style="--w:44;--h:54;--img:url(img/spearman.webp)"></i><span><span lang="tr">Mızraklı</span><span lang="en">Spearman</span></span></li>
-  <li><i class="sprite" style="--w:47;--h:48;--img:url(img/halden.webp)"></i><span><span lang="tr">Kurtadam</span><span lang="en">Werewolf</span></span></li>
-  <li><i class="sprite" style="--w:46;--h:52;--img:url(img/wren.webp)"></i><span><span lang="tr">Baykuş Okçu</span><span lang="en">Owl Archer</span></span></li>
-  <li><i class="sprite" style="--w:58;--h:49;--img:url(img/mirel.webp)"></i><span><span lang="tr">Güve Rahibe</span><span lang="en">Moth Priestess</span></span></li>
-  <li><i class="sprite" style="--w:38;--h:51;--img:url(img/hollow_armor.webp)"></i><span><span lang="tr">Boş Zırh</span><span lang="en">Hollow Armor</span></span></li>
-  <li><i class="sprite" style="--w:54;--h:50;--img:url(img/ember_mage.webp)"></i><span><span lang="tr">Kor Büyücüsü</span><span lang="en">Ember Mage</span></span></li>
-  <li><i class="sprite" style="--w:57;--h:46;--img:url(img/raven_assassin.webp)"></i><span><span lang="tr">Kuzgun Suikastçı</span><span lang="en">Raven Assassin</span></span></li>
-  <li><i class="sprite" style="--w:48;--h:44;--img:url(img/mushroom_shaman.webp)"></i><span><span lang="tr">Mantar Şaman</span><span lang="en">Spore Shaman</span></span></li>
-  <li><i class="sprite" style="--w:43;--h:52;--img:url(img/stag_mage.webp)"></i><span><span lang="tr">Geyik Büyücü</span><span lang="en">Stag Mage</span></span></li>
-  <li><i class="sprite" style="--w:63;--h:50;--img:url(img/forge_golem.webp)"></i><span><span lang="tr">Ocak Golemi</span><span lang="en">Forge Golem</span></span></li>
-  <li><i class="sprite" style="--w:34;--h:50;--img:url(img/lantern_head.webp)"></i><span><span lang="tr">Fener Kafa</span><span lang="en">Lantern Head</span></span></li>
-  <li><i class="sprite" style="--w:51;--h:50;--img:url(img/bell_ringer.webp)"></i><span><span lang="tr">Çancı</span><span lang="en">Bell Ringer</span></span></li>
-  <li><i class="sprite" style="--w:52;--h:50;--img:url(img/bull_smith.webp)"></i><span><span lang="tr">Boğa Demirci</span><span lang="en">Bull Smith</span></span></li>
-</ul>
-  <h3 class="second" lang="tr">Sekiz yol arkadaşı</h3><h3 class="second" lang="en">Eight companions</h3>
-  <ul class="line pets">
-  <li><i class="sprite" style="--w:47;--h:42;--img:url(img/ember_fox.webp)"></i><span><span lang="tr">Köz Tilkisi</span><span lang="en">Ember Fox</span></span></li>
-  <li><i class="sprite" style="--w:47;--h:39;--img:url(img/frost_lynx.webp)"></i><span><span lang="tr">Buz Vaşağı</span><span lang="en">Frost Lynx</span></span></li>
-  <li><i class="sprite" style="--w:52;--h:47;--img:url(img/grave_raven.webp)"></i><span><span lang="tr">Mezar Kuzgunu</span><span lang="en">Grave Raven</span></span></li>
-  <li><i class="sprite" style="--w:52;--h:39;--img:url(img/rock_turtle.webp)"></i><span><span lang="tr">Kaya Kaplumbağa</span><span lang="en">Rock Turtle</span></span></li>
-  <li><i class="sprite" style="--w:54;--h:37;--img:url(img/root_boar.webp)"></i><span><span lang="tr">Kök Domuzu</span><span lang="en">Root Boar</span></span></li>
-  <li><i class="sprite" style="--w:51;--h:37;--img:url(img/rust_beetle.webp)"></i><span><span lang="tr">Pas Böceği</span><span lang="en">Rust Beetle</span></span></li>
-  <li><i class="sprite" style="--w:51;--h:42;--img:url(img/lantern_moth.webp)"></i><span><span lang="tr">Fener Güvesi</span><span lang="en">Lantern Moth</span></span></li>
-  <li><i class="sprite" style="--w:36;--h:39;--img:url(img/ash_owl.webp)"></i><span><span lang="tr">Kül Baykuşu</span><span lang="en">Ash Owl</span></span></li>
-</ul>
+<section class="team">
+  <div class="head">
+    <h2 lang="tr">Ateşin başına kimi çağırırsın?</h2><h2 lang="en">Who do you call to the fire?</h2>
+    <p lang="tr">On altı kahramandan üçünü, sekiz yol arkadaşından birini seç. Takım değişince savaş da değişir.</p><p lang="en">Pick three of sixteen heroes and one of eight companions. A new team fights a new way.</p>
+  </div>
+  <div class="camp" aria-hidden="true">
+    <i data-hero="swordsman" hidden class="sprite hero" style="--w:84;--h:57;--img:url(img/swordsman.webp)"></i>
+    <i data-hero="archer" hidden class="sprite hero" style="--w:48;--h:50;--img:url(img/archer.webp)"></i>
+    <i data-hero="lantern_healer" hidden class="sprite hero" style="--w:80;--h:55;--img:url(img/lantern_healer.webp)"></i>
+    <i data-hero="spearman" hidden class="sprite hero" style="--w:92;--h:56;--img:url(img/spearman.webp)"></i>
+    <i data-hero="halden" class="sprite hero" style="--w:90;--h:50;--img:url(img/halden.webp);--slot:0"></i>
+    <i data-hero="wren" hidden class="sprite hero" style="--w:54;--h:54;--img:url(img/wren.webp)"></i>
+    <i data-hero="mirel" hidden class="sprite hero" style="--w:94;--h:61;--img:url(img/mirel.webp)"></i>
+    <i data-hero="hollow_armor" class="sprite hero" style="--w:80;--h:53;--img:url(img/hollow_armor.webp);--slot:2"></i>
+    <i data-hero="ember_mage" class="sprite hero" style="--w:96;--h:54;--img:url(img/ember_mage.webp);--slot:1"></i>
+    <i data-hero="raven_assassin" hidden class="sprite hero" style="--w:64;--h:48;--img:url(img/raven_assassin.webp)"></i>
+    <i data-hero="mushroom_shaman" hidden class="sprite hero" style="--w:78;--h:63;--img:url(img/mushroom_shaman.webp)"></i>
+    <i data-hero="stag_mage" hidden class="sprite hero" style="--w:82;--h:64;--img:url(img/stag_mage.webp)"></i>
+    <i data-hero="forge_golem" hidden class="sprite hero" style="--w:82;--h:64;--img:url(img/forge_golem.webp)"></i>
+    <i data-hero="lantern_head" hidden class="sprite hero" style="--w:60;--h:52;--img:url(img/lantern_head.webp)"></i>
+    <i data-hero="bell_ringer" hidden class="sprite hero" style="--w:92;--h:55;--img:url(img/bell_ringer.webp)"></i>
+    <i data-hero="bull_smith" hidden class="sprite hero" style="--w:86;--h:63;--img:url(img/bull_smith.webp)"></i>
+    <i data-hero="ember_fox" class="sprite beast" style="--w:47;--h:42;--img:url(img/ember_fox.webp);--slot:3"></i>
+    <i data-hero="frost_lynx" hidden class="sprite beast" style="--w:47;--h:39;--img:url(img/frost_lynx.webp)"></i>
+    <i data-hero="grave_raven" hidden class="sprite beast" style="--w:52;--h:47;--img:url(img/grave_raven.webp)"></i>
+    <i data-hero="rock_turtle" hidden class="sprite beast" style="--w:52;--h:39;--img:url(img/rock_turtle.webp)"></i>
+    <i data-hero="root_boar" hidden class="sprite beast" style="--w:54;--h:37;--img:url(img/root_boar.webp)"></i>
+    <i data-hero="rust_beetle" hidden class="sprite beast" style="--w:51;--h:37;--img:url(img/rust_beetle.webp)"></i>
+    <i data-hero="lantern_moth" hidden class="sprite beast" style="--w:51;--h:42;--img:url(img/lantern_moth.webp)"></i>
+    <i data-hero="ash_owl" hidden class="sprite beast" style="--w:36;--h:39;--img:url(img/ash_owl.webp)"></i>
+    <i class="hearth"></i>
+  </div>
+  <ul class="skills" aria-live="polite">
+    <li data-hero="halden"><h3><span lang="tr">Kurtadam</span><span lang="en">Werewolf</span></h3><p><b><span lang="tr">Ay Öfkesi</span><span lang="en">Moon Fury</span></b> <span lang="tr">Çevreyi ezer, 1,5 sn sersemletir.</span><span lang="en">Crushes the area, stuns for 1.5s.</span></p></li>
+    <li data-hero="ember_mage"><h3><span lang="tr">Kor Büyücüsü</span><span lang="en">Ember Mage</span></h3><p><b><span lang="tr">Kül Fırtınası</span><span lang="en">Ash Storm</span></b> <span lang="tr">Geniş alana ateş yağdırır ve yakar.</span><span lang="en">Fire rains over a wide area and burns.</span></p></li>
+    <li data-hero="hollow_armor"><h3><span lang="tr">Boş Zırh</span><span lang="en">Hollow Armor</span></h3><p><b><span lang="tr">Ölü Nöbet</span><span lang="en">Dead Watch</span></b> <span lang="tr">Düşmanları üstüne çeker, dev kalkan alır.</span><span lang="en">Draws enemies in and gains a huge shield.</span></p></li>
+    <li data-hero="swordsman" hidden><h3><span lang="tr">Kılıçlı</span><span lang="en">Swordsman</span></h3><p><b><span lang="tr">Safı Tut</span><span lang="en">Hold the Line</span></b> <span lang="tr">Takımı kalkanlar, düşmanı üstüne çeker.</span><span lang="en">Shields the team and draws foes in.</span></p></li>
+    <li data-hero="archer" hidden><h3><span lang="tr">Okçu</span><span lang="en">Archer</span></h3><p><b><span lang="tr">Güçlü Atış</span><span lang="en">Mighty Shot</span></b> <span lang="tr">Tek düşmana çok ağır hasar verir ve kanatır.</span><span lang="en">Huge damage to one enemy and makes it bleed.</span></p></li>
+    <li data-hero="lantern_healer" hidden><h3><span lang="tr">Kandilci</span><span lang="en">Lantern Healer</span></h3><p><b><span lang="tr">Kandil Işığı</span><span lang="en">Lantern Glow</span></b> <span lang="tr">Canı en az dostu iyileştirir ve ona kalkan verir.</span><span lang="en">Greatly heals and shields the weakest ally.</span></p></li>
+    <li data-hero="spearman" hidden><h3><span lang="tr">Mızraklı</span><span lang="en">Spearman</span></h3><p><b><span lang="tr">Saf Delen</span><span lang="en">Skewer</span></b> <span lang="tr">Sıradaki bütün düşmanları deler, sersemletir.</span><span lang="en">Pierces every enemy in a line, stuns for 1s.</span></p></li>
+    <li data-hero="wren" hidden><h3><span lang="tr">Baykuş Okçu</span><span lang="en">Owl Archer</span></h3><p><b><span lang="tr">Ok Yağmuru</span><span lang="en">Arrow Rain</span></b> <span lang="tr">Geniş alana ok yağdırır.</span><span lang="en">Rains arrows over a wide area.</span></p></li>
+    <li data-hero="mirel" hidden><h3><span lang="tr">Güve Rahibe</span><span lang="en">Moth Priestess</span></h3><p><b><span lang="tr">Şifa Korosu</span><span lang="en">Healing Choir</span></b> <span lang="tr">Takımı iyileştirir ve kalkanlar.</span><span lang="en">Heals and shields the whole team.</span></p></li>
+    <li data-hero="raven_assassin" hidden><h3><span lang="tr">Kuzgun Suikastçı</span><span lang="en">Raven Assassin</span></h3><p><b><span lang="tr">Gece Kanadı</span><span lang="en">Night Wing</span></b> <span lang="tr">Dört kez dalar, her seferinde en zayıf düşmana vurur. Öldürdükçe ultisi dolar.</span><span lang="en">Dives four times, always at the weakest foe. Kills refill the ult.</span></p></li>
+    <li data-hero="mushroom_shaman" hidden><h3><span lang="tr">Mantar Şaman</span><span lang="en">Spore Shaman</span></h3><p><b><span lang="tr">Spor Yağmuru</span><span lang="en">Spore Rain</span></b> <span lang="tr">Takımı iyileştirir ve ulti enerjisi verir.</span><span lang="en">Heals the team and gives ult energy.</span></p></li>
+    <li data-hero="stag_mage" hidden><h3><span lang="tr">Geyik Büyücü</span><span lang="en">Stag Mage</span></h3><p><b><span lang="tr">Kırağı</span><span lang="en">Hoarfrost</span></b> <span lang="tr">Geniş alanı dondurucu soğukla kaplar.</span><span lang="en">Covers a wide area in biting frost.</span></p></li>
+    <li data-hero="forge_golem" hidden><h3><span lang="tr">Ocak Golemi</span><span lang="en">Forge Golem</span></h3><p><b><span lang="tr">Ocak Yüreği</span><span lang="en">Hearth Heart</span></b> <span lang="tr">Takımı iyileştirir ve büyük kalkan verir.</span><span lang="en">Heals the team and gives a large shield.</span></p></li>
+    <li data-hero="lantern_head" hidden><h3><span lang="tr">Fener Kafa</span><span lang="en">Lantern Head</span></h3><p><b><span lang="tr">Hakikat Işığı</span><span lang="en">True Light</span></b> <span lang="tr">Geniş alana vurur, hepsini 7 sn işaretler.</span><span lang="en">Hits a wide area and marks all for 7s.</span></p></li>
+    <li data-hero="bell_ringer" hidden><h3><span lang="tr">Çancı</span><span lang="en">Bell Ringer</span></h3><p><b><span lang="tr">Ruh Çanı</span><span lang="en">Soul Bell</span></b> <span lang="tr">Takıma şifa ve bolca ulti enerjisi verir.</span><span lang="en">Heals the team and gives plenty of ult energy.</span></p></li>
+    <li data-hero="bull_smith" hidden><h3><span lang="tr">Boğa Demirci</span><span lang="en">Bull Smith</span></h3><p><b><span lang="tr">Örs Yankısı</span><span lang="en">Anvil Echo</span></b> <span lang="tr">Çevresini ezer, 1,5 sn sersemletir.</span><span lang="en">Crushes nearby foes and stuns for 1.5s.</span></p></li>
+  </ul>
+  <div class="cards" role="group" aria-label="Kahramanlar / Heroes">
+    <button class="card" type="button" data-hero="swordsman" aria-pressed="false" style="--col:12"><span><span lang="tr">Kılıçlı</span><span lang="en">Swordsman</span></span></button>
+    <button class="card" type="button" data-hero="archer" aria-pressed="false" style="--col:13"><span><span lang="tr">Okçu</span><span lang="en">Archer</span></span></button>
+    <button class="card" type="button" data-hero="lantern_healer" aria-pressed="false" style="--col:14"><span class="long"><span lang="tr">Kandilci</span><span lang="en">Lantern Healer</span></span></button>
+    <button class="card" type="button" data-hero="spearman" aria-pressed="false" style="--col:15"><span><span lang="tr">Mızraklı</span><span lang="en">Spearman</span></span></button>
+    <button class="card" type="button" data-hero="halden" aria-pressed="true" style="--col:0"><span><span lang="tr">Kurtadam</span><span lang="en">Werewolf</span></span></button>
+    <button class="card" type="button" data-hero="wren" aria-pressed="false" style="--col:1"><span><span lang="tr">Baykuş Okçu</span><span lang="en">Owl Archer</span></span></button>
+    <button class="card" type="button" data-hero="mirel" aria-pressed="false" style="--col:2"><span class="long"><span lang="tr">Güve Rahibe</span><span lang="en">Moth Priestess</span></span></button>
+    <button class="card" type="button" data-hero="hollow_armor" aria-pressed="true" style="--col:4"><span><span lang="tr">Boş Zırh</span><span lang="en">Hollow Armor</span></span></button>
+    <button class="card" type="button" data-hero="ember_mage" aria-pressed="true" style="--col:3"><span><span lang="tr">Kor Büyücüsü</span><span lang="en">Ember Mage</span></span></button>
+    <button class="card" type="button" data-hero="raven_assassin" aria-pressed="false" style="--col:5"><span class="long"><span lang="tr">Kuzgun Suikastçı</span><span lang="en">Raven Assassin</span></span></button>
+    <button class="card" type="button" data-hero="mushroom_shaman" aria-pressed="false" style="--col:6"><span><span lang="tr">Mantar Şaman</span><span lang="en">Spore Shaman</span></span></button>
+    <button class="card" type="button" data-hero="stag_mage" aria-pressed="false" style="--col:7"><span><span lang="tr">Geyik Büyücü</span><span lang="en">Stag Mage</span></span></button>
+    <button class="card" type="button" data-hero="forge_golem" aria-pressed="false" style="--col:8"><span><span lang="tr">Ocak Golemi</span><span lang="en">Forge Golem</span></span></button>
+    <button class="card" type="button" data-hero="lantern_head" aria-pressed="false" style="--col:9"><span><span lang="tr">Fener Kafa</span><span lang="en">Lantern Head</span></span></button>
+    <button class="card" type="button" data-hero="bell_ringer" aria-pressed="false" style="--col:10"><span><span lang="tr">Çancı</span><span lang="en">Bell Ringer</span></span></button>
+    <button class="card" type="button" data-hero="bull_smith" aria-pressed="false" style="--col:11"><span><span lang="tr">Boğa Demirci</span><span lang="en">Bull Smith</span></span></button>
+  </div>
+  <div class="pets" role="group" aria-label="Yol arkadaşları / Companions">
+    <button class="pet" type="button" data-pet="ember_fox" aria-pressed="true"><i class="sprite" style="--w:47;--h:42;--img:url(img/ember_fox.webp)"></i><span><span lang="tr">Köz Tilkisi</span><span lang="en">Ember Fox</span></span></button>
+    <button class="pet" type="button" data-pet="frost_lynx" aria-pressed="false"><i class="sprite" style="--w:47;--h:39;--img:url(img/frost_lynx.webp)"></i><span><span lang="tr">Buz Vaşağı</span><span lang="en">Frost Lynx</span></span></button>
+    <button class="pet" type="button" data-pet="grave_raven" aria-pressed="false"><i class="sprite" style="--w:52;--h:47;--img:url(img/grave_raven.webp)"></i><span><span lang="tr">Mezar Kuzgunu</span><span lang="en">Grave Raven</span></span></button>
+    <button class="pet" type="button" data-pet="rock_turtle" aria-pressed="false"><i class="sprite" style="--w:52;--h:39;--img:url(img/rock_turtle.webp)"></i><span><span lang="tr">Kaya Kaplumbağa</span><span lang="en">Rock Turtle</span></span></button>
+    <button class="pet" type="button" data-pet="root_boar" aria-pressed="false"><i class="sprite" style="--w:54;--h:37;--img:url(img/root_boar.webp)"></i><span><span lang="tr">Kök Domuzu</span><span lang="en">Root Boar</span></span></button>
+    <button class="pet" type="button" data-pet="rust_beetle" aria-pressed="false"><i class="sprite" style="--w:51;--h:37;--img:url(img/rust_beetle.webp)"></i><span><span lang="tr">Pas Böceği</span><span lang="en">Rust Beetle</span></span></button>
+    <button class="pet" type="button" data-pet="lantern_moth" aria-pressed="false"><i class="sprite" style="--w:51;--h:42;--img:url(img/lantern_moth.webp)"></i><span><span lang="tr">Fener Güvesi</span><span lang="en">Lantern Moth</span></span></button>
+    <button class="pet" type="button" data-pet="ash_owl" aria-pressed="false"><i class="sprite" style="--w:36;--h:39;--img:url(img/ash_owl.webp)"></i><span><span lang="tr">Kül Baykuşu</span><span lang="en">Ash Owl</span></span></button>
+  </div>
 </section>
 
 <section class="play">
-  <div>
-    <img lang="tr" src="img/battle-tr.webp" width="540" height="960" alt="Oyundan bir savaş ekranı: Kılıçlı, Okçu ve Kandilci krallığın yolunda" loading="lazy"><img lang="en" src="img/battle-en.webp" width="540" height="960" alt="A battle in the game: Swordsman, Archer and Lantern Healer on the kingdom road" loading="lazy">
-    <div class="text">
-      <h3 lang="tr">Planı sen yaparsın</h3><h3 lang="en">You make the plan</h3>
-      <p lang="tr">Takım yolda kendisi savaşır. Kimin gideceği, ne giyeceği ve hangi taktikle dövüşeceği senin kararın.</p><p lang="en">The team fights on its own along the road. Who goes, what they wear and which tactics they follow is up to you.</p>
-      <h3 lang="tr">Sen yokken ocak yanar</h3><h3 lang="en">The hearth burns while you are away</h3>
-      <p lang="tr">Oyunu kapatınca takımın çalışmaya devam eder. Döndüğünde topladıkları kampta seni bekler.</p><p lang="en">Close the game and the team keeps working. What they gathered waits for you at camp.</p>
-      <h3 lang="tr">Araya reklam girmez</h3><h3 lang="en">No ads in your way</h3>
-      <p lang="tr">Reklam yalnız sen istersen, bir bonus karşılığında açılır. Hiç izlemeden de oynayabilirsin.</p><p lang="en">An ad only plays if you choose to watch one for a bonus. You can play without ever watching any.</p>
-    </div>
+  <div class="head">
+    <h2 lang="tr">Onlar savaşır, planı sen yaparsın</h2><h2 lang="en">They fight, you make the plan</h2>
+  </div>
+  <div class="phones">
+    <div><img class="phone" lang="tr" src="img/roster-tr.webp" width="540" height="1170" alt="Kahramanlar ekranı: on altı kahramanın kartları" loading="lazy"><img class="phone" lang="en" src="img/roster-en.webp" width="540" height="1170" alt="The heroes screen with sixteen hero cards" loading="lazy">
+      <h3 lang="tr">Takımını kur</h3><h3 lang="en">Build your team</h3>
+      <p lang="tr">Kimin gideceği, ne giyeceği ve hangi taktikle dövüşeceği senin kararın.</p><p lang="en">Who goes, what they wear and which tactics they follow is up to you.</p></div>
+    <div class="mid"><img class="phone" lang="tr" src="img/battle-tr.webp" width="540" height="1170" alt="Savaş ekranı: takım, taht salonunda Taçsız Kral'ın karşısında" loading="lazy"><img class="phone" lang="en" src="img/battle-en.webp" width="540" height="1170" alt="A battle: the team faces the Crownless King in the throne hall" loading="lazy">
+      <h3 lang="tr">Yola çık</h3><h3 lang="en">Take the road</h3>
+      <p lang="tr">Takım kendisi yürür, kendisi savaşır. Her ellinci aşamada bir ülkenin bekçisi bekler.</p><p lang="en">The team walks and fights on its own. Every fiftieth stage, the guardian of a land is waiting.</p></div>
+    <div><img class="phone" lang="tr" src="img/camp-tr.webp" width="540" height="1170" alt="Kamp ekranı: kahramanlar ateşin başında" loading="lazy"><img class="phone" lang="en" src="img/camp-en.webp" width="540" height="1170" alt="The camp screen: the heroes around the fire" loading="lazy">
+      <h3 lang="tr">Kampa dön</h3><h3 lang="en">Come back to camp</h3>
+      <p lang="tr">Oyunu kapatınca takımın çalışmaya devam eder. Topladıkları burada seni bekler.</p><p lang="en">Close the game and the team keeps working. What they gathered waits for you here.</p></div>
   </div>
 </section>
 </main>
 
-<footer class="foot">
-  <a data-page href="privacy/"><span lang="tr">Gizlilik politikası</span><span lang="en">Privacy policy</span></a>
-  <a data-page href="terms/"><span lang="tr">Kullanım koşulları</span><span lang="en">Terms of use</span></a>
-  <a href="mailto:umutys.games@gmail.com">umutys.games@gmail.com</a>
-  <span>© 2026 Umutys</span>
+<footer class="last">
+  <div class="promise">
+    <h2 lang="tr">Araya reklam girmez</h2><h2 lang="en">No ads in your way</h2>
+    <p lang="tr">Reklam yalnız sen istersen, bir bonus karşılığında açılır. Hiç izlemeden de oynayabilirsin.</p><p lang="en">An ad only plays if you choose to watch one for a bonus. You can play without ever watching any.</p>
+  </div>
+  <canvas aria-hidden="true"></canvas>
+  <nav class="foot">
+    <a data-page href="privacy/"><span lang="tr">Gizlilik politikası</span><span lang="en">Privacy policy</span></a>
+    <a data-page href="terms/"><span lang="tr">Kullanım koşulları</span><span lang="en">Terms of use</span></a>
+    <a href="mailto:umutys.games@gmail.com">umutys.games@gmail.com</a>
+    <span>© 2026 Umutys</span>
+  </nav>
 </footer>
 </body>
 </html>
