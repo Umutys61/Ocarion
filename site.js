@@ -59,6 +59,8 @@
     });
   }
 
+  var crew = []; // takım seçiminde ateşin başındakiler, soldan sağa; sonuncusu yol arkadaşı
+
   // Takımda hep üç kahraman ve bir yol arkadaşı vardır: yeni gelen, en eskinin yerini alır.
   function team() {
     var stage = document.querySelector(".camp");
@@ -68,6 +70,7 @@
     var slots = chosen.slice();
     chosen.forEach(function (id) { slots[+stage.querySelector('[data-hero="' + id + '"]').style.getPropertyValue("--slot")] = id; });
     chosen = slots.slice();
+    crew = slots.concat(document.querySelector('.pet[aria-pressed="true"]').dataset.pet);
 
     function stand(id, slot) {
       var body = stage.querySelector('[data-hero="' + id + '"]');
@@ -88,7 +91,7 @@
         }
         var out = chosen.shift(), slot = slots.indexOf(out);
         chosen.push(id);
-        slots[slot] = id;
+        slots[slot] = crew[slot] = id;
         stand(out, -1);
         stand(id, slot);
         document.querySelector('.card[data-hero="' + out + '"]').setAttribute("aria-pressed", "false");
@@ -107,6 +110,7 @@
         button.setAttribute("aria-pressed", "true");
         stand(old.dataset.pet, -1);
         stand(button.dataset.pet, 3);
+        crew[3] = button.dataset.pet;
       });
     });
   }
@@ -187,11 +191,11 @@
     load(["scene", "halo", "fox", "hood", "scarf", "flame", "rays"], "open_").then(function (art) {
       function fit(box, ratio) {
         wide = box.width >= 900;
-        var step = Math.max(1, ratio) >= 2 ? .25 : .5, room = canvas.height;
-        var want = wide ? Math.min(room * .93 / (TABLE + 34), canvas.width * .5 / WIDE) : Math.max(canvas.width / WIDE, Math.min(room * .6 / TABLE, canvas.width / 215));
+        var step = Math.max(1, ratio) >= 2 ? .25 : .5, room = canvas.height, table = (canvas.parentNode.querySelector(".lead").offsetTop - 14) * ratio; // dar ekranda yazı masanın üstünde durur
+        var want = wide ? Math.min(room * .93 / (TABLE + 34), canvas.width * .5 / WIDE) : Math.max(canvas.width / WIDE, Math.min((table - 120 * ratio) / TABLE, canvas.width / 215));
         scale = Math.max(1, (wide ? Math.floor : Math.ceil)(want / step) * step);
         left = Math.round(wide ? canvas.width * .725 - 135 * scale : (canvas.width - WIDE * scale) / 2);
-        top = Math.round(wide ? room - (TABLE + 44) * scale : room * .8 - TABLE * scale);
+        top = Math.round(wide ? room - (TABLE + 44) * scale : table - TABLE * scale);
       }
 
       function paint(now) {
@@ -264,67 +268,145 @@
     });
   }
 
-  // Koşan gezgin: hızlar piksel/saniye, ayağı yolda kaymaz.
+  // Kapanış: ziyaretçinin seçtiği takım, oyunun kendi yürüyüş kareleriyle gece yolunda ilerler; yanından geçtiği ocak kendi bölgesinin renginde yanar.
+  // Hız çizim pikseli/saniye. march.webp'nin satırları data-march sırasındadır (tools/site-gorsel.py).
   function journey(canvas) {
-    var PACE = 60;
-    var layers = [["peaks", PACE / 16], ["hills", PACE / 8], ["forest", PACE / 4], ["trees", PACE / 2], ["ground", PACE], ["bushes", PACE * 2]];
-    var draw = canvas.getContext("2d"), art, time = 0, scale, width, height, floor;
-    var stars = Array.from({ length: 90 }, function (_, i) { return [spot(i, 3), spot(i, 4), i % 9 === 0]; });
+    var PACE = 46, FRAME = .09, GAP = 118, names = canvas.dataset.march.split(" ");
+    var FLAMES = ["164,92,255", "88,216,72", "255,181,46", "74,168,255", "255,79,142", "47,216,196"];
+    var draw = canvas.getContext("2d"), sky = document.createElement("canvas"), art, scale, width, height, floor, at, narrow, clock = 0, leap = -9;
+    var stars = Array.from({ length: 110 }, function (_, i) { return [spot(i, 3), spot(i, 4), i % 9 === 0]; });
 
     function fit(box, ratio) {
-      scale = Math.max(1, Math.round(ratio * (box.width < 700 ? 1.5 : 2)));
+      narrow = box.width < 700;
+      scale = Math.max(1, Math.round(ratio * (narrow ? 2 : 3)));
       width = canvas.width / scale;
       height = canvas.height / scale;
-      floor = Math.round(height * (box.width < 700 ? .76 : .8));
+      floor = Math.round(height * (narrow ? .74 : .79));
+      at = Math.round(width / 2);
+      night();
+    }
+
+    // Ufka doğru ısınan gökyüzü, piksel piksel karışan basamaklarla.
+    function night() {
+      var tones = [[29, 22, 46], [36, 24, 54], [47, 28, 64], [62, 33, 73], [82, 40, 81], [106, 50, 86]];
+      sky.width = Math.ceil(width);
+      sky.height = floor;
+      var pen = sky.getContext("2d"), data = pen.createImageData(sky.width, floor);
+      for (var y = 0; y < floor; y++) for (var x = 0; x < sky.width; x++) {
+        var level = Math.max(0, (y / floor - .3) / .62) * 5, tone = tones[Math.min(5, Math.floor(level + (GRID[y % 4 * 4 + x % 4] + .5) / 16))];
+        data.data.set([tone[0], tone[1], tone[2], 255], (y * sky.width + x) * 4);
+      }
+      pen.putImageData(data, 0, 0);
     }
 
     // Kayma ekran pikseline oturur; çizim pikseline oturtulursa yavaş katmanlar sıçrar.
     function snap(v) { return Math.round(v * scale) / scale; }
 
+    function row(name, y, pace) {
+      var image = art[name];
+      for (var x = -snap(clock * pace % image.width); x < width; x += image.width) draw.drawImage(image, x, y);
+    }
+
+    // Fenerin ve ocakların ışığı: kenara doğru piksel piksel seyrelir. Her boy ve renk bir kez çizilir.
+    var glows = {}, GRID = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+    function glow(x, y, wide, tall, color, power) {
+      var id = color + wide + "," + tall, light = glows[id];
+      if (!light) {
+        light = glows[id] = document.createElement("canvas");
+        light.width = wide * 2;
+        light.height = tall * 2;
+        var pen = light.getContext("2d"), data = pen.createImageData(wide * 2, tall * 2), tone = color.split(",");
+        for (var v = 0; v < tall * 2; v++) for (var u = 0; u < wide * 2; u++) {
+          var near = 1 - Math.hypot((u + .5) / wide - 1, (v + .5) / tall - 1);
+          if (near > 0) data.data.set([tone[0], tone[1], tone[2], Math.floor(near * near * 7 + (GRID[v % 4 * 4 + u % 4] + .5) / 16) * 36], (v * wide * 2 + u) * 4);
+        }
+        pen.putImageData(data, 0, 0);
+      }
+      draw.globalAlpha = Math.max(0, Math.min(1, power));
+      draw.globalCompositeOperation = "screen";
+      draw.drawImage(light, Math.round(x) - wide, Math.round(y) - tall);
+      draw.globalCompositeOperation = "source-over";
+      draw.globalAlpha = 1;
+    }
+
+    function hearths() {
+      var gone = clock * PACE, first = Math.floor(gone / GAP) - 1;
+      for (var i = first; i * GAP - gone < width + 40; i++) {
+        var x = snap(i * GAP - gone), age = (at + 60 - x) / PACE, color = FLAMES[((i % 6) + 6) % 6];
+        if (x < -90) continue;
+        var frame = 0, line = 0;
+        if (age > 0) {
+          var swell = Math.min(1, age / .35), puff = age < .5 ? Math.sin(age / .5 * Math.PI) * .5 : 0;
+          glow(x, floor - 14, 66, 60, color, (.5 + puff) * swell);
+          glow(x, floor + 6, 84, 17, color, .6 * swell);
+          frame = Math.floor(clock * 8 + i) % 4;
+          line = 1 + ((i % 6) + 6) % 6;
+        }
+        draw.drawImage(art.fires, frame * 32, line * 40, 32, 40, x - 16, floor - 35, 32, 40);
+        if (age > 0) for (var k = 0; k < 14; k++) { // yanarken fışkıran, sonra tek tük kalkan kıvılcımlar
+          var life = k < 10 ? age / (.6 + spot(k, i) * .5) : (age * .7 + k * .29) % 1;
+          if (life >= 1) continue;
+          draw.globalAlpha = 1 - life;
+          draw.fillStyle = life < .4 ? "#fff1d0" : "rgb(" + color + ")";
+          draw.fillRect(Math.round(x + (spot(k, 5) - .5) * (k < 10 ? 70 * life + 8 : 18)), Math.round(floor - 16 - life * (24 + 40 * spot(k, 6))), 1 + k % 2, 1 + k % 2);
+        }
+        draw.globalAlpha = 1;
+      }
+    }
+
+    function travellers() {
+      var flicker = Math.sin(clock * 11) * Math.sin(clock * 4.3), room = narrow ? 41 : 52, i;
+      glow(at, floor - 26, 120, 74, "255,150,60", .5 + .05 * flicker);
+      glow(at, floor + 7, 130, 18, "255,150,60", .6 + .05 * flicker);
+      var jump = (clock - leap) / .5, up = jump < 1 ? Math.round(4 * jump * (1 - jump) * 20) : 0;
+      [3, 0, 1, 2].forEach(function (who, place) { // arkadan öne: yol arkadaşı, sonra ateşin başındaki sırayla kahramanlar
+        var x = Math.round(at + (place - 1.5) * room), high = who === 3 ? up : 0, line = names.indexOf(crew[who]);
+        draw.fillStyle = "rgba(13,9,33,.5)";
+        draw.fillRect(x - 15 + (high >> 1), floor, 32 - high, 2);
+        draw.fillRect(x - 11, floor + 2, 24 - high, 1);
+        draw.drawImage(art.march, Math.floor(clock / FRAME + place * 2) % 6 * 96, line * 66, 96, 66, x - 47, floor + 1 - 64 - high, 96, 66);
+      });
+      for (i = 0; i < 14; i++) { // takımın ateşinden kalkan kıvılcımlar
+        var age = (clock * (.3 + i % 3 * .08) + i * .37) % 1;
+        draw.globalAlpha = Math.min(1, age * 8) * (1 - age) * .9;
+        draw.fillStyle = age < .45 ? "#ffcf49" : "#f47a20";
+        draw.fillRect(Math.round(at + (spot(i, 8) - .5) * 190 - age * 34 + 3 * Math.sin(age * 7 + i)), Math.round(floor - 6 - age * (40 + i % 5 * 9)), 1, 1);
+      }
+      draw.globalAlpha = 1;
+    }
+
     function paint(now) {
-      time = now;
+      clock = now;
       draw.setTransform(scale, 0, 0, scale, 0, 0);
       draw.imageSmoothingEnabled = false;
-      draw.fillStyle = "#1d162e";
+      draw.fillStyle = "#0d0921";
       draw.fillRect(0, 0, width, height);
+      draw.drawImage(sky, 0, 0);
       stars.forEach(function (s, i) {
-        draw.globalAlpha = s[2] ? .6 + .4 * Math.sin(time * (1.6 + i * .02) + i) : .35;
-        draw.fillStyle = s[2] ? "#ffc04a" : "#b9a6d8";
-        var x = Math.round(s[0] * width), y = Math.round(s[1] * floor * .8);
+        var x = Math.round(s[0] * width), y = Math.round(s[1] * floor * .62);
+        if (y > floor * .1 && y < floor * (narrow ? .5 : .58) && Math.abs(s[0] - .5) * width < (narrow ? width : 150)) return; // yazının üstüne yıldız düşmesin
+        draw.globalAlpha = s[2] ? .6 + .4 * Math.sin(clock * (1.6 + i * .02) + i) : .4;
+        draw.fillStyle = s[2] ? "#ffcf49" : "#b9a6d8";
         draw.fillRect(x, y, 1, 1);
         if (s[2]) { draw.fillRect(x - 1, y, 3, 1); draw.fillRect(x, y - 1, 1, 3); }
       });
       draw.globalAlpha = 1;
-      layers.forEach(function (layer) {
-        var image = art[layer[0]];
-        var y = layer[0] === "ground" ? floor : layer[0] === "bushes" ? floor + 9 - image.height : floor - image.height;
-        if (layer[0] === "bushes") travellers();
-        for (var x = -snap(time * layer[1] % image.width); x < width; x += image.width) draw.drawImage(image, x, y);
-        if (layer[0] === "ground") { draw.fillStyle = "#0d0921"; draw.fillRect(0, floor + image.height - 1, width, height); }
-      });
+      var sink = narrow ? 0 : 1; // geniş ekranda dağlar yazının altında kalsın
+      row("peaks", floor - art.peaks.height + 52 * sink, PACE / 26);
+      row("hills", floor - art.hills.height + 26 * sink, PACE / 13);
+      row("forest", floor - art.forest.height + 8 * sink, PACE / 7);
+      row("trees", floor - art.trees.height + 34 * sink, PACE / 3.4);
+      row("road", floor - 9, PACE);
+      hearths();
+      travellers();
+      row("bushes", floor + 23, PACE * 1.6);
     }
 
-    function travellers() {
-      var at = Math.round(width / 2 - 26), run = Math.floor(time * PACE / 3) % 12, trot = Math.floor(time * PACE / 4) % 8;
-      var glow = draw.createRadialGradient(at + 65, floor - 18, 2, at + 65, floor - 18, 62);
-      glow.addColorStop(0, "rgba(255,184,76,.34)");
-      glow.addColorStop(1, "rgba(255,184,76,0)");
-      draw.fillStyle = glow;
-      draw.fillRect(at, floor - 82, 130, 128);
-      for (var i = 0; i < 12; i++) {
-        var age = (time * (.7 + i % 3 * .15) + i * .37) % 1;
-        draw.globalAlpha = Math.min(1, age * 8) * (1 - age);
-        draw.fillStyle = age < .5 ? "#ffc04a" : "#f47a20";
-        draw.fillRect(Math.round(at + 66 - age * (60 + i % 4 * 14)), Math.round(floor - 14 - age * (8 + i % 5 * 5)), 1 + i % 2, 1);
-      }
-      draw.globalAlpha = 1;
-      draw.drawImage(art.runner_fox, trot * 48, 0, 48, 40, snap(at - 50 + 3 * Math.sin(time * 1.9)), floor + 2 - 40, 48, 40);
-      draw.drawImage(art.runner, run * 80, 0, 80, 40, at, floor + 2 - 40, 80, 40);
-    }
+    canvas.addEventListener("click", function () { if (clock - leap > .6) leap = clock; }); // yol arkadaşı sıçrar
 
-    load(layers.map(function (l) { return l[0]; }).concat("runner", "runner_fox"), "").then(function (images) {
+    load(["peaks", "hills", "forest", "trees", "bushes", "road", "fires", "march"], "").then(function (images) {
       art = images;
-      play(canvas, fit, paint, 0);
+      play(canvas, fit, paint, 5.6);
     });
   }
 })();
