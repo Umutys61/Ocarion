@@ -1,30 +1,34 @@
-// Dil seçimi: adres #tr veya #en ile açar, yoksa tarayıcının dili. Hiçbir şey saklanmaz.
+// Dil seçimi: adres #tr, #en, #de… ile açar, yoksa tarayıcının dili, o da yoksa İngilizce. Hiçbir şey saklanmaz.
 (function () {
   var root = document.documentElement;
-  var asked = /^#(tr|en)$/.exec(location.hash);
-  root.dataset.lang = root.lang = asked ? asked[1] : /^tr/i.test(navigator.language) ? "tr" : "en";
+  var langs = ["tr", "en", "de", "fr", "es", "pt"];
+  function known(name) { return langs.indexOf(name) >= 0; }
+  root.dataset.lang = root.lang = [location.hash.slice(1)].concat((navigator.languages || [navigator.language]).map(function (l) { return l.slice(0, 2).toLowerCase(); })).filter(known)[0] || "en";
 
   function show(lang) {
     root.dataset.lang = root.lang = lang;
     document.title = root.getAttribute("data-title-" + lang);
+    document.querySelector("[data-switch]").value = lang;
     document.querySelectorAll("a[data-page]").forEach(function (a) { a.hash = lang; });
   }
 
   // #tr-silme gibi bir bölüm bağlantısı hangi dildeyse sayfa o dile geçer.
   function follow() {
     var id = decodeURIComponent(location.hash.slice(1));
-    if (id === "tr" || id === "en") { show(id); return; }
+    if (known(id)) { show(id); return; }
     var el = id && document.getElementById(id), part = el && el.closest("body [lang]");
-    if (part) { show(part.lang); el.scrollIntoView(); }
+    if (!part) return;
+    // Yasal metnin İngilizcesini Almanca, Fransızca… ziyaretçi de okur; bölüme gidince dili değişmesin.
+    if (part.lang === "tr" || root.dataset.lang === "tr") show(part.lang);
+    el.scrollIntoView();
   }
 
   document.addEventListener("DOMContentLoaded", function () {
     show(root.dataset.lang);
     follow();
-    document.querySelector("[data-switch]").addEventListener("click", function () {
-      var next = root.dataset.lang === "tr" ? "en" : "tr";
-      history.replaceState(null, "", "#" + next);
-      show(next);
+    document.querySelector("[data-switch]").addEventListener("change", function () {
+      history.replaceState(null, "", "#" + this.value);
+      show(this.value);
     });
 
     road();
@@ -127,6 +131,14 @@
     })).then(function () { return art; });
   }
 
+  // Tuvalde tıklanınca karşılık veren yerin üstünde imleç el olur. inside: tuvalin kendi pikseliyle.
+  function hand(canvas, inside) {
+    canvas.addEventListener("pointermove", function (e) {
+      var box = canvas.getBoundingClientRect(), ratio = canvas.width / box.width;
+      canvas.style.cursor = inside((e.clientX - box.left) * ratio, (e.clientY - box.top) * ratio) ? "pointer" : "";
+    }, { passive: true });
+  }
+
   // Tuval yalnız görünürken çizilir; hareketi azaltan ayarda tek kare durur.
   function play(canvas, fit, paint, still) {
     var calm = matchMedia("(prefers-reduced-motion: reduce)"), time = 0, last = 0, seen = false, running = false;
@@ -188,6 +200,7 @@
       aim = { x: x / far * 6, y: y / far * 5 };
     }, { passive: true });
     canvas.parentNode.addEventListener("click", function (e) { if (!e.target.closest("button, a")) happy = clock; });
+    hand(canvas, function (x, y) { return scale && Math.abs(x - left - 135 * scale) < 125 * scale && y > top && y < top + TABLE * scale; });
 
     function phase(now, start, length) { return Math.max(0, Math.min(1, (now - start) / length)); }
 
@@ -406,6 +419,7 @@
     }
 
     canvas.addEventListener("click", function () { if (clock - leap > .6) leap = clock; }); // yol arkadaşı sıçrar
+    hand(canvas, function (x, y) { return scale && Math.abs(x / scale - at) < 125 && y / scale > floor - 66 && y / scale < floor + 8; });
 
     load(["peaks", "hills", "forest", "trees", "bushes", "road", "fires", "march"], "").then(function (images) {
       art = images;

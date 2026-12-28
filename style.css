@@ -20,12 +20,29 @@ a { color: var(--gold); text-underline-offset: .2em; }
 img, canvas { image-rendering: pixelated; }
 button { font: inherit; color: inherit; cursor: pointer; }
 :focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
-[data-lang="tr"] body [lang="en"], [data-lang="en"] body [lang="tr"] { display: none; }
+/* Yalnız seçili dil görünür. Yasal metin iki dildedir: Türkçe dışındakiler İngilizcesini okur. */
+[data-lang="tr"] body [lang]:not([lang="tr"]),
+[data-lang="en"] body [lang]:not([lang="en"], .doc[lang="en"]),
+[data-lang="de"] body [lang]:not([lang="de"], .doc[lang="en"]),
+[data-lang="fr"] body [lang]:not([lang="fr"], .doc[lang="en"]),
+[data-lang="es"] body [lang]:not([lang="es"], .doc[lang="en"]),
+[data-lang="pt"] body [lang]:not([lang="pt"], .doc[lang="en"]) { display: none; }
+.keep { white-space: nowrap; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* Oyundaki düğme: koyu kenar, altta kalın dudak */
 .btn { display: inline-flex; align-items: center; gap: 10px; padding: 8px 18px 11px; border: 2px solid #1a0f14; background: #5d6a86; color: #fff; text-decoration: none; box-shadow: inset 0 2px 0 #93a1bd, inset 0 -4px 0 #3f4964; }
-.btn:hover { background: #6c7a98; }
+select.btn { appearance: none; font: inherit; cursor: pointer; padding-right: 40px; background: #5d6a86 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' shape-rendering='crispEdges'%3E%3Cpath fill='%23fff' d='M0 0h14v2h-2v2h-2v2H8v2H6V6H4V4H2V2H0z'/%3E%3C/svg%3E") no-repeat right 16px center; }
+select.btn option { background: #2a2233; color: #fff; cursor: pointer; }
+@supports (appearance: base-select) { /* liste de sitenin görünümünde açılır; bilmeyen tarayıcıda kendi listesi kalır */
+  select.btn, select.btn::picker(select) { appearance: base-select; border-radius: 0; }
+  select.btn::picker-icon, select.btn option::checkmark { display: none; }
+  select.btn::picker(select) { margin-top: 6px; padding: 4px; border: 2px solid #1a0f14; background: #2a2233; box-shadow: inset 0 0 0 2px var(--edge); cursor: pointer; }
+  select.btn option { padding: 6px 16px 8px; }
+  select.btn option:hover, select.btn option:focus-visible { outline: 0; background: #5d6a86; }
+  select.btn option:checked { color: var(--gold); }
+}
+.btn:hover { background-color: #6c7a98; }
 .btn:active { box-shadow: inset 0 3px 0 #3f4964; }
 
 .sprite { display: block; width: calc(var(--w) * var(--s, 2) * 1px); height: calc(var(--h) * var(--s, 2) * 1px); background: var(--img) 0 0 / 400% 100% no-repeat; image-rendering: pixelated; animation: idle .9s steps(1) infinite; }
@@ -34,7 +51,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* Giriş: oyunun açılışı. Sahneyi site.js çizer; dar ekranda logonun altında, genişte sağda durur. */
 .opening { position: relative; display: grid; grid-template-rows: auto 1fr; justify-items: center; height: min(100svh, 1200px); min-height: 600px; padding: clamp(76px, 9svh, 100px) 20px 30px; overflow: hidden; background: #100c18; text-align: center; }
 .opening canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.opening::after { content: ""; position: absolute; inset: auto 0 0; height: 150px; background: linear-gradient(transparent, var(--abyss)); }
+.opening::after { content: ""; pointer-events: none; position: absolute; inset: auto 0 0; height: 150px; background: linear-gradient(transparent, var(--abyss)); }
 .opening .top { position: absolute; z-index: 2; top: 18px; right: 18px; }
 .opening h1, .opening .lead { position: relative; z-index: 1; }
 .opening h1 img { display: block; width: 238px; height: auto; }
@@ -134,10 +151,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @media (max-width: 860px) { .cards { grid-template-columns: repeat(4, 1fr); gap: 12px 8px; width: min(520px, 100% - 24px); } }
 .pets { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; width: min(1100px, 100% - 24px); margin: 40px auto 0; }
 .pet { display: grid; justify-items: center; align-content: end; gap: 8px; flex: 0 1 130px; min-height: 124px; padding: 10px 4px 8px; border: 0; background: none; line-height: 1; font-size: 1.2rem; color: #cfc3e4; }
+.pet span { text-align: center; }
+[data-lang="de"] .pet { font-size: 1rem; }
+[data-lang="de"] .region .what b { font-size: clamp(2.1rem, 5vw, 3.6rem); }
 .pet .sprite { filter: brightness(.62) saturate(.7); }
 .pet:hover .sprite, .pet[aria-pressed="true"] .sprite { filter: none; }
 .pet[aria-pressed="true"] { color: var(--gold); box-shadow: inset 0 -4px 0 var(--gold); }
-@media (max-width: 640px) { .pets { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); } .pet { padding-inline: 0; min-height: 104px; font-size: 1.05rem; } .pet .sprite { --s: 1.5; } }
+@media (max-width: 640px) { .pets { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); } .pet { padding-inline: 0; min-height: 104px; font-size: 1.05rem; } [data-lang="de"] .pet { font-size: .86rem; } .pet .sprite { --s: 1.5; } }
 /* Bilgisayarda sahne, açıklamalar ve bütün seçenekler tek ekrana sığar: kartlar solda, yol arkadaşları sağda */
 @media (min-width: 861px) {
   .skills { width: min(1240px, 100% - 48px); min-height: 7.4rem; margin-bottom: 20px; }
@@ -162,8 +182,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .phones .mid .phone { max-width: 548px; }
 .phones h3 { margin-top: 34px; font-size: 2.2rem; color: var(--gold); }
 .phones p { margin-top: 6px; min-height: 5.6em; }
+.legal .only { padding: 14px clamp(20px, 5vw, 56px); }
+video.phone { cursor: pointer; }
 .phone:focus-visible { outline-color: var(--gold); }
-[data-lang="tr"] body :is(img, video)[lang="en"], [data-lang="en"] body :is(img, video)[lang="tr"] { display: none; }
 @media (max-width: 760px) {
   .play { padding-bottom: 70px; }
   .phones { grid-template-columns: minmax(0, 548px); justify-content: center; justify-items: center; gap: 60px; width: calc(100% - 32px); margin-top: 46px; }
