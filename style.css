@@ -211,7 +211,7 @@ select.btn option { background: #2a2233; color: #fff; cursor: pointer; }
 }
 .dungeons ul { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 24px; padding: 0; text-align: center; line-height: 1.1; }
 .dungeons .scene { height: calc(76 * var(--q)); margin-bottom: 14px; background: url(img/door_gold.webp) center / calc(140 * var(--q)) auto no-repeat; }
-.dungeons .material { background-image: url(img/door_material.webp); }
+.dungeons .material { background-image: url(img/door_material.webp); background-position: 20% center; } /* dar kartta tünel ortada kalsın */
 .dungeons .memory { background-image: url(img/door_memory.webp); }
 .smith .scene { height: calc(72 * var(--q)); background: url(img/forge.webp) 0 0 / calc(3120 * var(--q)) auto; animation: smith 1.8s steps(12) infinite; }
 @keyframes smith { to { background-position-x: calc(-3120 * var(--q)); } }
