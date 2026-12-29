@@ -52,7 +52,19 @@ select.btn option { background: #2a2233; color: #fff; cursor: pointer; }
 .opening { position: relative; display: grid; grid-template-rows: auto 1fr; justify-items: center; height: min(100svh, 1200px); min-height: 600px; padding: clamp(76px, 9svh, 100px) 20px 30px; overflow: hidden; background: #100c18; text-align: center; }
 .opening canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .opening::after { content: ""; pointer-events: none; position: absolute; inset: auto 0 0; height: 150px; background: linear-gradient(transparent, var(--abyss)); }
-.opening .top { position: absolute; z-index: 2; top: 18px; right: 18px; }
+/* Dil ve müzik: aşağı inince yalnız müzik simgesi köşede kalır, ses her yerden kapatılabilsin */
+.top { position: fixed; z-index: 5; top: 18px; right: 18px; display: flex; gap: 10px; }
+.top select { transition: opacity .25s, visibility .25s; }
+.sound[aria-pressed="false"] { animation: call 1.6s ease-in-out 1.6s 4; }
+.away .sound { animation: none; }
+@keyframes call { 50% { border-color: var(--gold); background-color: #75849f; } } /* açılışta birkaç kez parlar, sonra durur */
+.sound svg { flex: none; width: 33px; height: 27px; }
+.sound .no, .sound[aria-pressed="true"] .yes { display: inline; }
+.sound .yes, .sound[aria-pressed="true"] .no { display: none; }
+.sound .word { max-width: 7em; overflow: hidden; white-space: nowrap; transition: max-width .3s, opacity .2s, margin .3s; }
+@media (max-width: 899px) { .top { top: 12px; right: 12px; gap: 8px; } .top .btn { padding: 4px 11px 7px; font-size: 1.15rem; } .top select.btn { padding-right: 32px; background-position: right 11px center; } .sound svg { width: 22px; height: 18px; } }
+.away .top select { opacity: 0; visibility: hidden; }
+.away .sound .word, .sound[aria-pressed="true"] .word { max-width: 0; margin-left: -10px; opacity: 0; }
 .opening h1, .opening .lead { position: relative; z-index: 1; }
 .opening h1 img { display: block; width: 238px; height: auto; }
 .opening .lead { align-self: end; font-size: 1.6rem; line-height: 1.22; text-shadow: 0 2px 0 #100c18, 0 0 14px #100c18, 0 0 14px #100c18; }
@@ -233,6 +245,6 @@ video.phone { cursor: pointer; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .sprite, .camp .hero, .camp .hero.now, .camp .hearth, .region[aria-pressed="true"] .fire { animation: none; }
-  .region .warm, .region .cold, .card { transition: none; }
+  .sound[aria-pressed], .sprite, .camp .hero, .camp .hero.now, .camp .hearth, .region[aria-pressed="true"] .fire { animation: none; }
+  .region .warm, .region .cold, .card, .top select, .sound .word { transition: none; }
 }

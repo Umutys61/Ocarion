@@ -28,7 +28,7 @@
     show(root.dataset.lang);
     follow();
     document.querySelector("[data-switch]").addEventListener("change", function () {
-      if (only) { location.href = "../" + this.value + "/"; return; }
+      if (only) { location.href = "../" + this.value + "/" + (music.on ? "#ses" : ""); return; } // müzik açıksa öteki dilin sayfasında sürsün
       history.replaceState(null, "", "#" + this.value);
       show(this.value);
     });
@@ -36,6 +36,7 @@
     road();
     team();
     films();
+    sound();
     var first = document.querySelector(".opening canvas"), last = document.querySelector(".last canvas");
     if (first) opening(first);
     if (last) journey(last);
@@ -64,6 +65,90 @@
         light(region, region.getAttribute("aria-pressed") !== "true");
       });
     });
+  }
+
+  var music = { on: false, off: false, wake: function () {} }, greet = function () {}; // greet: açılıştaki tilki sevinir
+
+  // Oyunun müziği. Site sessiz açılır: düğme ya da açılıştaki tilki başlatır, dosyalar ancak o zaman iner. Önce Ocarina çağrısı, sonra bütün sayfada kampın müziği.
+  function sound() {
+    var button = document.querySelector("[data-sound]"), Context = window.AudioContext || window.webkitAudioContext;
+    if (!button) return;
+    if (!Context) { button.hidden = true; return; }
+    var PAD = .15, FADE = .6, CALL = 6.2; // PAD: tools/site-muzik.py'nin döngü payı. CALL: çağrı biterken kampın müziği girer
+    var length = +button.dataset.sound, call = true, ready = null, playing = false, context, master, rest;
+
+    function get(name) {
+      return fetch(base + "sound/" + name + ".mp3").then(function (r) { if (!r.ok) throw r.status; return r.arrayBuffer(); }).then(function (data) {
+        return new Promise(function (done, fail) { context.decodeAudioData(data, done, fail); });
+      });
+    }
+
+    function begin(clips) {
+      if (playing || !music.on) return;
+      playing = true;
+      if (scrollY > innerHeight * .5) clips[1] = null; // çağrı girişe aittir, aşağıda başlayan müzikte çalmaz
+      var enter = context.createGain(), camp = context.createBufferSource(), start = context.currentTime + (clips[1] ? CALL : 0);
+      enter.connect(master);
+      enter.gain.value = 0;
+      enter.gain.setValueAtTime(0, start);
+      enter.gain.linearRampToValueAtTime(1, start + 2.4);
+      camp.buffer = clips[0];
+      camp.loop = true;
+      camp.loopStart = PAD;
+      camp.loopEnd = PAD + length;
+      camp.connect(enter);
+      camp.start(start, PAD);
+      if (!clips[1]) return;
+      var first = context.createBufferSource();
+      first.buffer = clips[1];
+      first.connect(master);
+      first.start();
+    }
+
+    function open() {
+      if (!context) {
+        context = new Context();
+        master = context.createGain();
+        master.gain.value = 0;
+        master.connect(context.destination);
+      }
+      if (ready) return;
+      ready = Promise.all([get("camp"), call ? get("call") : null]);
+      ready.catch(function () { ready = null; if (music.on) turn(false); }); // inmedi: düğmeye yeniden basınca denenir
+    }
+
+    // Kapanınca ses yumuşar ve durur; açılınca kaldığı yerden sürer.
+    function turn(on) {
+      music.on = on;
+      button.setAttribute("aria-pressed", on);
+      clearTimeout(rest);
+      open();
+      var now = context.currentTime, gain = master.gain;
+      gain.cancelScheduledValues(now);
+      gain.setValueAtTime(gain.value, now);
+      gain.linearRampToValueAtTime(on ? .8 : 0, now + (on ? .15 : FADE));
+      if (!on) { rest = setTimeout(function () { context.suspend(); }, FADE * 1000 + 100); return; }
+      context.resume();
+      greet();
+      ready.then(begin, function () {});
+    }
+
+    music.wake = function () { if (!music.on && !music.off) turn(true); };
+    button.addEventListener("click", function () { music.off = music.on; turn(!music.on); }); // düğmeyle kapatanın müziğini tilki yeniden açmaz
+    function scrolled() { document.documentElement.classList.toggle("away", scrollY > 140); }
+    addEventListener("scroll", scrolled, { passive: true });
+    scrolled();
+    document.addEventListener("visibilitychange", function () {
+      if (!music.on) return;
+      if (document.hidden) context.suspend(); else context.resume();
+    });
+
+    if (location.hash === "#ses") { // müzik açıkken dil değiştirildi: çağrı yeniden çalmaz
+      history.replaceState(null, "", location.pathname + location.search);
+      call = false;
+      turn(true);
+      setTimeout(function () { if (context.state !== "running" && music.on) turn(false); }, 400); // tarayıcı izin vermedi
+    }
   }
 
   var crew = []; // takım seçiminde ateşin başındakiler, soldan sağa; sonuncusu yol arkadaşı
@@ -208,8 +293,15 @@
       var far = Math.max(60, Math.hypot(x, y));
       aim = { x: x / far * 6, y: y / far * 5 };
     }, { passive: true });
-    canvas.parentNode.addEventListener("click", function (e) { if (!e.target.closest("button, a")) happy = clock; });
-    hand(canvas, function (x, y) { return scale && Math.abs(x - left - 135 * scale) < 125 * scale && y > top && y < top + TABLE * scale; });
+    greet = function () { happy = clock; };
+    function touched(x, y) { return scale && Math.abs(x - left - 135 * scale) < 125 * scale && y > top && y < top + TABLE * scale; }
+    canvas.parentNode.addEventListener("click", function (e) {
+      if (e.target.closest("button, a, select")) return;
+      var box = canvas.getBoundingClientRect(), ratio = canvas.width / box.width;
+      greet();
+      if (touched((e.clientX - box.left) * ratio, (e.clientY - box.top) * ratio)) music.wake();
+    });
+    hand(canvas, touched);
 
     function phase(now, start, length) { return Math.max(0, Math.min(1, (now - start) / length)); }
 
