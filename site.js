@@ -1,9 +1,10 @@
-// Dil seçimi: adres #tr, #en, #de… ile açar, yoksa tarayıcının dili, o da yoksa İngilizce. Hiçbir şey saklanmaz.
+// Tek dilli sayfada (/en/, /de/…) dil bellidir, seçince öteki sayfaya gidilir. Dil seçimi: adres #tr, #en, #de… ile açar, yoksa tarayıcının dili, o da yoksa İngilizce. Hiçbir şey saklanmaz.
 (function () {
   var root = document.documentElement;
   var langs = ["tr", "en", "de", "fr", "es", "pt"];
   function known(name) { return langs.indexOf(name) >= 0; }
-  root.dataset.lang = root.lang = [location.hash.slice(1)].concat((navigator.languages || [navigator.language]).map(function (l) { return l.slice(0, 2).toLowerCase(); })).filter(known)[0] || "en";
+  var only = root.getAttribute("data-only"), base = only ? "../" : "";
+  root.dataset.lang = root.lang = only || [location.hash.slice(1)].concat((navigator.languages || [navigator.language]).map(function (l) { return l.slice(0, 2).toLowerCase(); })).filter(known)[0] || "en";
 
   function show(lang) {
     root.dataset.lang = root.lang = lang;
@@ -15,7 +16,7 @@
   // #tr-silme gibi bir bölüm bağlantısı hangi dildeyse sayfa o dile geçer.
   function follow() {
     var id = decodeURIComponent(location.hash.slice(1));
-    if (known(id)) { show(id); return; }
+    if (known(id)) { if (!only) show(id); return; }
     var el = id && document.getElementById(id), part = el && el.closest("body [lang]");
     if (!part) return;
     // Yasal metnin İngilizcesini Almanca, Fransızca… ziyaretçi de okur; bölüme gidince dili değişmesin.
@@ -27,6 +28,7 @@
     show(root.dataset.lang);
     follow();
     document.querySelector("[data-switch]").addEventListener("change", function () {
+      if (only) { location.href = "../" + this.value + "/"; return; }
       history.replaceState(null, "", "#" + this.value);
       show(this.value);
     });
@@ -85,6 +87,11 @@
       body.classList.toggle("now", slot >= 0);
     }
 
+    // Telefonda sahnenin altında yalnız son dokunulan kahramanın yeteneği yazar.
+    function tell(id) {
+      skills.querySelectorAll("li").forEach(function (li) { li.classList.toggle("fresh", li.dataset.hero === id); });
+    }
+
     document.querySelectorAll(".card").forEach(function (card) {
       card.addEventListener("click", function () {
         var id = card.dataset.hero, cheer = stage.querySelector('[data-hero="' + id + '"]');
@@ -92,6 +99,7 @@
           cheer.classList.remove("now");
           void cheer.offsetWidth;
           cheer.classList.add("now");
+          tell(id);
           return;
         }
         var out = chosen.shift(), slot = slots.indexOf(out);
@@ -104,6 +112,7 @@
         var old = skills.querySelector('[data-hero="' + out + '"]'), fresh = skills.querySelector('[data-hero="' + id + '"]');
         old.hidden = true;
         fresh.hidden = false;
+        tell(id);
         slots.forEach(function (s) { skills.append(skills.querySelector('[data-hero="' + s + '"]')); });
       });
     });
@@ -126,7 +135,7 @@
     var art = {};
     return Promise.all(names.map(function (name) {
       art[name] = new Image();
-      art[name].src = "img/" + prefix + name + ".webp";
+      art[name].src = base + "img/" + prefix + name + ".webp";
       return art[name].decode();
     })).then(function () { return art; });
   }
